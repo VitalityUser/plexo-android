@@ -57,3 +57,8 @@ captures/
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Local signing credentials (never commit)
+keystore.properties
+*.jks.b64
+

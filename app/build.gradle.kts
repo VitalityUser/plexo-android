@@ -1,8 +1,35 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// ---------------------------------------------------------------------------
+// Release signing credentials
+// Resolved in this order (nothing secret is committed to git):
+//   1. Environment variables  -> used by GitHub Actions (values come from repo Secrets)
+//        PLEXO_KEYSTORE_FILE, PLEXO_KEYSTORE_PASSWORD, PLEXO_KEY_ALIAS, PLEXO_KEY_PASSWORD
+//   2. keystore.properties    -> local builds (gitignored)
+//        storeFile=release.jks, storePassword=..., keyAlias=..., keyPassword=...
+// ---------------------------------------------------------------------------
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
+fun signingValue(envName: String, propName: String): String? =
+    System.getenv(envName)?.takeIf { it.isNotBlank() }
+        ?: keystoreProps.getProperty(propName)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile: File? = signingValue("PLEXO_KEYSTORE_FILE", "storeFile")
+    ?.let { path -> file(path).takeIf { it.isAbsolute } ?: rootProject.file(path) }
+    ?.takeIf { it.exists() }
+
+// Version can be overridden from CI:  ./gradlew bundleRelease -PversionCode=42 -PversionName=1.1.0
+val appVersionCode: Int = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
+val appVersionName: String = (findProperty("versionName") as String?)?.takeIf { it.isNotBlank() } ?: "1.0.0"
 
 android {
     namespace = "com.plexo.android"
@@ -12,8 +39,8 @@ android {
         applicationId = "com.plexo.android"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -22,13 +49,12 @@ android {
     }
 
     signingConfigs {
-        val keystoreFile = file("${rootDir}/release.jks")
-        if (keystoreFile.exists()) {
+        if (releaseStoreFile != null) {
             create("release") {
-                storeFile = keystoreFile
-                storePassword = "plexo123"
-                keyAlias = "plexo"
-                keyPassword = "plexo123"
+                storeFile = releaseStoreFile
+                storePassword = signingValue("PLEXO_KEYSTORE_PASSWORD", "storePassword")
+                keyAlias = signingValue("PLEXO_KEY_ALIAS", "keyAlias")
+                keyPassword = signingValue("PLEXO_KEY_PASSWORD", "keyPassword")
                 enableV1Signing = true
                 enableV2Signing = true
                 enableV3Signing = true

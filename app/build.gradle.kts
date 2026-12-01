@@ -33,12 +33,12 @@ val appVersionName: String = (findProperty("versionName") as String?)?.takeIf { 
 
 android {
     namespace = "com.plexo.android"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.plexo.android"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
 

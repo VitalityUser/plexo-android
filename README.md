@@ -7,7 +7,7 @@
     <a href="https://github.com/VitalityUser/plexo-android/releases"><img src="https://img.shields.io/github/v/release/VitalityUser/plexo-android?style=for-the-badge&color=4EE3BF" alt="Latest Release" /></a>
     <img src="https://img.shields.io/badge/Platform-Android_8.0%2B-22D3EE?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+" />
     <img src="https://img.shields.io/badge/License-MIT-FFA940?style=for-the-badge" alt="MIT License" />
-    <a href="https://vitalityuser.github.io/plexo-android/"><img src="https://img.shields.io/badge/Website-Live_Landing_Page-7DE3D0?style=for-the-badge&logo=githubpages&logoColor=black" alt="Website" /></a>
+    <a href="https://plexo-website-six.vercel.app/"><img src="https://img.shields.io/badge/Website-Live_Landing_Page-7DE3D0?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" /></a>
   </p>
 </div>
 
@@ -130,5 +130,6 @@ Yes. The chunks routed through the cellular adapter will consume mobile data. Pl
 
 ## 👤 Author & Design
 - **Developer & Maintainer**: [@vitalityuser](https://github.com/vitalityuser)
+- **Contributor**: [@ravijordan](https://github.com/ravijordan)
 - **UI Design & Art Direction**: [@vitality_user](https://github.com/vitalityuser)
 - **License**: MIT Open Source

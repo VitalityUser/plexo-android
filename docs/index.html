@@ -292,15 +292,67 @@
       .section-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 2.85rem); line-height: 1.03; margin: 0; letter-spacing: -0.02em; }
       .section-head p { margin: 0; color: var(--muted); max-width: 450px; font-size: 0.94rem; }
 
-      .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
       .bento-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
       .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
       .screen-card, .bento-card {
         background: var(--surface); border: 1px solid var(--hairline); border-radius: 22px; padding: 22px;
         box-shadow: 0 12px 30px rgba(17, 24, 39, 0.04);
       }
-      .screen-card { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 24px; }
-      .screen-card img { width: 100%; aspect-ratio: 9 / 19; object-fit: cover; border-radius: 16px; border: 1px solid var(--hairline); }
+      .screen-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; padding: 26px 22px; border-radius: 26px; }
+      .phone-mockup {
+        position: relative;
+        width: 100%;
+        max-width: 248px;
+        margin: 0 auto;
+        padding: 10px;
+        border-radius: 36px;
+        background: linear-gradient(145deg, #2d2d30 0%, #121214 50%, #242427 100%);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 28px 54px rgba(17, 24, 39, 0.22), 0 8px 18px rgba(17, 24, 39, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        transition: transform 0.3s ease;
+      }
+      .screen-card:hover .phone-mockup { transform: translateY(-6px); }
+      .phone-mockup::before {
+        content: "";
+        position: absolute;
+        right: -3px;
+        top: 86px;
+        width: 3px;
+        height: 46px;
+        border-radius: 0 3px 3px 0;
+        background: linear-gradient(180deg, #3f3f46, #18181b);
+      }
+      .phone-mockup::after {
+        content: "";
+        position: absolute;
+        right: -3px;
+        top: 144px;
+        width: 3px;
+        height: 30px;
+        border-radius: 0 3px 3px 0;
+        background: linear-gradient(180deg, #3f3f46, #18181b);
+      }
+      .phone-screen {
+        position: relative;
+        border-radius: 27px;
+        overflow: hidden;
+        background: #0a0a0b;
+      }
+      .phone-camera {
+        position: absolute;
+        top: 9px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 35%, #3b4252 0%, #09090b 65%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        z-index: 2;
+        pointer-events: none;
+      }
+      .phone-screen img { display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; }
       .bento-card h3, .screen-card h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 700; }
       .bento-card p, .screen-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
       .step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--ink); color: #ffffff; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
@@ -479,21 +531,36 @@
           </div>
           <div class="showcase-grid">
             <article class="screen-card">
-              <img src="screenshots/active_download.jpg" alt="Plexo Active Bonded Download Screen" loading="lazy" />
+              <div class="phone-mockup">
+                <div class="phone-screen">
+                  <span class="phone-camera" aria-hidden="true"></span>
+                  <img src="screenshots/active_download.jpg" alt="Plexo Active Bonded Download Screen" loading="lazy" />
+                </div>
+              </div>
               <div>
                 <h3>Active Bonded Download</h3>
                 <p>Real-time per-interface throughput meters combining Wi-Fi and 5G cellular chunks simultaneously.</p>
               </div>
             </article>
             <article class="screen-card">
-              <img src="screenshots/builtin_browser.jpg" alt="Plexo Built-in Browser Sniffer" loading="lazy" />
+              <div class="phone-mockup">
+                <div class="phone-screen">
+                  <span class="phone-camera" aria-hidden="true"></span>
+                  <img src="screenshots/builtin_browser.jpg" alt="Plexo Built-in Browser Sniffer" loading="lazy" />
+                </div>
+              </div>
               <div>
                 <h3>Built-in Browser Sniffer</h3>
                 <p>Detects direct .apk, .zip, .7z, .iso, and .mp4 URLs automatically and launches multi-link transfers in one tap.</p>
               </div>
             </article>
             <article class="screen-card">
-              <img src="screenshots/setup_guide.jpg" alt="Plexo Setup & Bonding Guide" loading="lazy" />
+              <div class="phone-mockup">
+                <div class="phone-screen">
+                  <span class="phone-camera" aria-hidden="true"></span>
+                  <img src="screenshots/setup_guide.jpg" alt="Plexo Setup & Bonding Guide" loading="lazy" />
+                </div>
+              </div>
               <div>
                 <h3>Interactive Setup Guide</h3>
                 <p>Guided checklist to keep Mobile Data always active and battery optimization set to Unrestricted.</p>

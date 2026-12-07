@@ -23,6 +23,7 @@
     />
     <meta property="og:image" content="https://raw.githubusercontent.com/VitalityUser/plexo-android/main/screenshots/app_icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="screenshots/app_icon.png" />
 
     <!-- Google Rich Snippet Structured Data -->
     <script type="application/ld+json">
@@ -47,706 +48,825 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Geist+Mono:wght@400;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <style>
       :root {
-        --bg-black: #0a0a0b;
-        --text-white: #ededef;
-        --text-muted: #a1a1a8;
-        --text-sub: #71717a;
-        --accent-orange: #f36712;
-        --accent-orange-glow: rgba(243, 103, 18, 0.6);
-        --accent-mint: #4ee3bf;
-        --accent-cyan: #22d3ee;
-        --border-subtle: rgba(255, 255, 255, 0.09);
-        --border-highlight: rgba(255, 255, 255, 0.16);
-        --glass-bg: rgba(20, 20, 24, 0.72);
+        --bg: #f6f5f2;
+        --surface: #ffffff;
+        --ink: #141413;
+        --muted: #6c6b66;
+        --hairline: rgba(20, 20, 19, 0.08);
+        --accent: #f36712;
+        --accent-soft: #fff1e8;
+        --mint: #10b981;
+        --serif: "Instrument Serif", Georgia, serif;
+        --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --shadow-soft: 0 24px 60px rgba(24, 24, 22, 0.07);
+        --shadow-float: 0 20px 44px rgba(17, 24, 39, 0.09);
       }
 
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html { color-scheme: dark; scroll-behavior: smooth; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
       body {
-        background: var(--bg-black);
-        color: var(--text-white);
-        font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        overflow-x: clip;
+        margin: 0;
+        font-family: var(--sans);
+        background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f6f5f2 55%, #efede8 100%);
+        color: var(--ink);
+        line-height: 1.55;
         -webkit-font-smoothing: antialiased;
-        line-height: 1.5;
-      }
-      a { color: inherit; text-decoration: none; }
-
-      /* Vertical Guide Lines */
-      .guide-container {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-      .vertical-guides {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        display: flex;
-        justify-content: center;
-        z-index: 1;
-      }
-      .vertical-guides-inner {
-        width: 100%;
-        max-width: 1248px;
-        height: 100%;
-        border-left: 1px solid var(--border-subtle);
-        border-right: 1px solid var(--border-subtle);
       }
 
-      /* Top Spotlight Glow */
-      .top-glow {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 820px;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 0;
-      }
-      .top-glow > div { position: absolute; inset: 0; }
-      .tg-wide {
-        background: radial-gradient(
-          ellipse 70% 75% at 50% -10%,
-          rgba(150, 45, 8, 0.45) 0%,
-          rgba(80, 24, 5, 0.25) 40%,
-          rgba(30, 10, 3, 0.1) 65%,
-          transparent 85%
-        );
-      }
-      .tg-core {
-        background: radial-gradient(
-          ellipse 42% 52% at 50% -6%,
-          rgba(243, 103, 18, 0.38) 0%,
-          rgba(243, 103, 18, 0.12) 50%,
-          transparent 80%
-        );
+      .page-shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 24px 72px;
       }
 
-      /* Announcement Banner */
-      .announce {
-        position: relative;
-        z-index: 31;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 8px 16px;
-        padding: 12px 16px;
-        border-bottom: 1px solid rgba(243, 103, 18, 0.28);
-        background: #160c06;
-        font-size: 14px;
-        font-weight: 500;
-        transition: background 0.2s;
-      }
-      .announce:hover { background: #1f1008; }
-      .pill-new {
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: var(--accent-orange);
-        color: #1a0a02;
-        font-family: 'Geist Mono', monospace;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-      .announce-cta {
-        color: #ffb98c;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-      }
-      .announce:hover .announce-cta span { transform: translateX(3px); }
-      .announce-cta span { transition: transform 0.2s ease; }
-
-      /* Sticky Floating Navigation Bar */
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 18px 16px 0;
-      }
-      nav {
+      /* Top Bar */
+      .topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        width: 100%;
-        max-width: 820px;
-        padding: 8px 10px 8px 20px;
-        border: 1px solid var(--border-subtle);
-        border-radius: 30px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        gap: 16px;
+        padding: 8px 4px 24px;
       }
+
       .brand {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
-        font-family: 'Archivo', sans-serif;
-        font-weight: 800;
-        font-size: 19px;
+        gap: 9px;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 1.05rem;
         letter-spacing: -0.02em;
       }
+
       .brand img {
         width: 28px;
         height: 28px;
         border-radius: 8px;
+        object-fit: cover;
       }
-      .brand .tag {
-        font-family: 'Geist Mono', monospace;
-        font-size: 10px;
+
+      .brand sup {
+        font-size: 0.62rem;
         font-weight: 600;
-        padding: 2px 7px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 6px;
-        color: var(--accent-mint);
+        color: var(--muted);
+        margin-left: 1px;
       }
-      .navlinks {
-        display: flex;
+
+      .pill-nav {
+        display: inline-flex;
         align-items: center;
-        gap: 20px;
-        font-size: 14px;
-        color: var(--text-muted);
+        gap: 4px;
+        padding: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid var(--hairline);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
       }
-      .navlinks a:hover { color: var(--text-white); }
-      .nav-btn {
+
+      .pill-nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 500;
+        padding: 7px 14px;
+        border-radius: 999px;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+
+      .pill-nav a:hover,
+      .pill-nav a.active {
+        background: #ffffff;
+        color: var(--ink);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .btn-dark {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-size: 13px;
+        background: var(--ink);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.86rem;
         font-weight: 600;
-        background: #ffffff;
-        color: #0a0a0b;
-        transition: transform 0.2s, background 0.2s;
+        padding: 11px 20px;
+        border-radius: 999px;
+        box-shadow: 0 10px 24px rgba(20, 20, 19, 0.16);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
       }
-      .nav-btn:hover { transform: translateY(-1px); background: #f0f0f2; }
 
-      /* Hero Section */
-      main { position: relative; z-index: 2; }
-      .hero {
-        padding: 56px 20px 30px;
+      .btn-dark:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(20, 20, 19, 0.22);
+      }
+
+      .btn-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        color: var(--ink);
+        border: 1px solid var(--hairline);
+        text-decoration: none;
+        font-size: 0.86rem;
+        font-weight: 600;
+        padding: 11px 20px;
+        border-radius: 999px;
+        box-shadow: 0 8px 20px rgba(20, 20, 19, 0.05);
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+
+      .btn-light:hover {
+        transform: translateY(-1px);
+        border-color: rgba(20, 20, 19, 0.22);
+      }
+
+      /* Hero Stage */
+      .hero-stage {
+        position: relative;
+        padding: 36px 24px 28px;
+        border-radius: 34px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(246, 245, 242, 0.45) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .seal-badge {
+        position: absolute;
+        top: 34px;
+        right: 48px;
+        width: 82px;
+        height: 82px;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+
+      .seal-svg {
+        width: 82px;
+        height: 82px;
+        animation: spinSlow 24s linear infinite;
+      }
+
+      .seal-star {
+        position: absolute;
+        font-size: 1.05rem;
+        color: var(--ink);
+      }
+
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 3;
         text-align: center;
-        max-width: 900px;
+        max-width: 700px;
         margin: 0 auto;
       }
-      .badge-release {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--border-highlight);
-        background: rgba(255, 255, 255, 0.04);
-        backdrop-filter: blur(8px);
-        font-size: 12px;
-        color: var(--text-white);
-        margin-bottom: 26px;
-      }
-      .badge-release .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent-mint);
-        box-shadow: 0 0 8px var(--accent-mint);
+
+      h1.hero-title {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2.85rem, 6vw, 4.75rem);
+        line-height: 0.98;
+        letter-spacing: -0.025em;
+        margin: 0 0 16px;
+        color: var(--ink);
       }
 
-      h1 {
-        font-family: 'Archivo', sans-serif;
-        font-weight: 800;
-        font-stretch: 110%;
-        font-size: clamp(34px, 5.2vw, 68px);
-        line-height: 1.05;
-        letter-spacing: -0.03em;
-        text-transform: uppercase;
-        color: var(--text-white);
-        margin-bottom: 24px;
-      }
-      .h1-highlight {
-        color: var(--accent-orange);
+      h1.hero-title em {
+        font-style: italic;
+        display: block;
       }
 
-      .hero-desc {
-        max-width: 620px;
-        margin: 0 auto 34px;
-        font-size: 18px;
-        line-height: 1.6;
-        color: var(--text-muted);
+      .hero-sub {
+        color: var(--muted);
+        font-size: 0.98rem;
+        max-width: 540px;
+        margin: 0 auto 24px;
       }
 
-      /* 3D Action Buttons */
-      .hero-actions {
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      /* Orbit Scene */
+      .orbit-scene {
+        position: relative;
+        min-height: 360px;
+        margin-top: 20px;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-bottom: 50px;
-      }
-      .btn-3d {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 16px 30px;
-        border-radius: 999px;
-        background: linear-gradient(180deg, #ff833b 0%, #f36712 100%);
-        color: #ffffff;
-        font-weight: 700;
-        font-size: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.35),
-          inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-          0 1px 2px rgba(0, 0, 0, 0.4),
-          0 12px 35px -10px var(--accent-orange-glow);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-      .btn-3d:hover {
-        transform: translateY(-2px);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.45),
-          0 16px 45px -10px var(--accent-orange-glow);
-      }
-      .btn-github {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 16px 26px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-white);
-        font-weight: 600;
-        font-size: 15px;
-        border: 1px solid var(--border-highlight);
-        backdrop-filter: blur(10px);
-        transition: background 0.2s, transform 0.2s;
-      }
-      .btn-github:hover {
-        background: rgba(255, 255, 255, 0.1);
-        transform: translateY(-2px);
       }
 
-      /* Hero App Showcase (3 Screen Carousel / Grid) */
-      .showcase-container {
-        max-width: 1060px;
-        margin: 0 auto 80px;
-        padding: 0 20px;
-      }
-      .showcase-frame {
-        background: rgba(18, 18, 22, 0.7);
-        border: 1px solid var(--border-subtle);
-        border-radius: 32px;
-        padding: 30px 20px;
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(16px);
-      }
-      .mockup-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-      .mockup-item {
-        background: rgba(0, 0, 0, 0.35);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 24px;
-        overflow: hidden;
-        text-align: center;
-        padding: 14px 10px 18px;
-        transition: transform 0.3s ease, border-color 0.3s ease;
-      }
-      .mockup-item:hover {
-        transform: translateY(-4px);
-        border-color: rgba(243, 103, 18, 0.4);
-      }
-      .mockup-item img {
+      .connector-svg {
+        position: absolute;
+        inset: 0;
         width: 100%;
-        max-width: 280px;
-        border-radius: 18px;
-        display: block;
-        margin: 0 auto 12px;
-      }
-      .mockup-item span {
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--text-muted);
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
       }
 
-      /* Feature Cards Grid (getplexo style) */
-      .section-wrap {
-        max-width: 1100px;
-        margin: 0 auto 90px;
-        padding: 0 24px;
+      .float-note {
+        position: absolute;
+        z-index: 3;
+        width: 204px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--hairline);
+        border-radius: 22px;
+        padding: 18px;
+        box-shadow: var(--shadow-float);
+        backdrop-filter: blur(14px);
       }
-      .section-header {
-        text-align: center;
-        margin-bottom: 46px;
+
+      .float-note-left {
+        left: 34px;
+        top: -38px;
+        transform: rotate(-6deg);
       }
-      .section-subtitle {
-        font-family: 'Geist Mono', monospace;
-        font-size: 12px;
+
+      .float-note-right {
+        right: 34px;
+        top: 12px;
+        transform: rotate(5deg);
+      }
+
+      .note-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        background: #f1f0ec;
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+        color: var(--ink);
+      }
+
+      .avatar-strip {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .mini-chip {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-left: -6px;
+        background: #f36712;
+      }
+
+      .mini-chip:first-child { margin-left: 0; background: #141413; }
+      .mini-chip.c2 { background: #10b981; }
+      .mini-chip.c3 { background: #2563eb; }
+      .mini-chip.plus { background: #f1f0ec; color: var(--ink); font-weight: 700; }
+
+      .float-note h2 {
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0 0 6px;
+        color: var(--ink);
+      }
+
+      .float-note p {
+        margin: 0;
+        font-size: 0.76rem;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .orbit-cluster {
+        position: relative;
+        z-index: 2;
+        width: 580px;
+        max-width: 100%;
+        height: 320px;
+        display: grid;
+        place-items: center;
+      }
+
+      .core-halo {
+        position: relative;
+        width: 184px;
+        height: 184px;
+        border-radius: 44px;
+        background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f8efe8 65%, #efe3d7 100%);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 30px 70px rgba(243, 103, 18, 0.16), 0 12px 30px rgba(17, 24, 39, 0.08);
+        display: grid;
+        place-items: center;
+      }
+
+      .core-halo img {
+        width: 112px;
+        height: 112px;
+        border-radius: 26px;
+        filter: drop-shadow(0 14px 24px rgba(243, 103, 18, 0.22));
+      }
+
+      .orbit-card {
+        position: absolute;
+        border-radius: 18px;
+        padding: 13px 16px;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 18px 42px rgba(17, 24, 39, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.8);
+        min-width: 162px;
+        transition: transform 0.25s ease;
+      }
+
+      .orbit-card:hover { transform: translateY(-4px) scale(1.02); }
+
+      .orbit-card .tag-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+
+      .dot-badge {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .orbit-card strong { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+      .orbit-card span { display: block; font-size: 0.72rem; color: var(--muted); }
+
+      .oc-1 { top: 24px; left: 48px; transform: rotate(-4deg); }
+      .oc-2 { bottom: 38px; left: 20px; transform: rotate(-2deg); }
+      .oc-3 { top: 48px; right: 26px; transform: rotate(4deg); }
+      .oc-4 {
+        bottom: 24px;
+        right: 40px;
+        transform: rotate(3deg);
+        background: rgba(20, 22, 27, 0.92);
+        border-color: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+      }
+      .oc-4 strong { color: #ffffff; }
+      .oc-4 span { color: #9ca3af; }
+
+      .hero-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 8px;
+        padding: 0 12px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .trust-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .chaos-note { text-align: right; }
+      .chaos-note .star { display: block; font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+
+      /* Sections */
+      .section-block { margin-top: 64px; }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .section-eyebrow {
+        font-size: 0.76rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--accent-orange);
-        margin-bottom: 10px;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        margin-bottom: 6px;
       }
-      .section-title {
-        font-family: 'Archivo', sans-serif;
-        font-size: clamp(26px, 3.5vw, 42px);
-        font-weight: 700;
+
+      .section-head h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2rem, 3.6vw, 2.75rem);
+        line-height: 1.05;
+        margin: 0;
         letter-spacing: -0.02em;
       }
 
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-        gap: 20px;
-      }
-      .feat-card {
-        background: rgba(18, 18, 22, 0.65);
-        border: 1px solid var(--border-subtle);
-        border-radius: 24px;
-        padding: 30px;
-        backdrop-filter: blur(12px);
-        transition: border-color 0.25s, transform 0.25s;
-      }
-      .feat-card:hover {
-        border-color: rgba(255, 255, 255, 0.25);
-        transform: translateY(-3px);
-      }
-      .feat-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background: rgba(243, 103, 18, 0.12);
-        border: 1px solid rgba(243, 103, 18, 0.25);
-        color: var(--accent-orange);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        margin-bottom: 20px;
-      }
-      .feat-card h3 {
-        font-size: 18px;
-        font-weight: 700;
-        margin-bottom: 10px;
-        color: var(--text-white);
-      }
-      .feat-card p {
-        font-size: 14px;
-        color: var(--text-muted);
-        line-height: 1.6;
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 440px;
+        font-size: 0.94rem;
       }
 
-      /* Comparison Table (getplexo style) */
-      .table-card {
-        background: rgba(18, 18, 22, 0.65);
-        border: 1px solid var(--border-subtle);
-        border-radius: 28px;
-        padding: 32px;
-        overflow-x: auto;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        text-align: left;
-      }
-      th, td {
-        padding: 16px 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      th {
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      td { font-size: 15px; }
-      .badge-check {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--accent-mint);
-        font-weight: 600;
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
       }
 
-      /* Steps Guide */
-      .steps-grid {
+      .bento-card {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 12px 30px rgba(17, 24, 39, 0.04);
+      }
+
+      .bento-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.04rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .bento-card p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      /* Screenshot Showcase Cards */
+      .showcase-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
       }
-      .step-box {
-        background: rgba(18, 18, 22, 0.55);
-        border: 1px solid var(--border-subtle);
-        border-radius: 20px;
-        padding: 24px;
-      }
-      .step-num {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        background: rgba(243, 103, 18, 0.15);
-        color: var(--accent-orange);
-        font-family: 'Geist Mono', monospace;
-        font-weight: 700;
-        font-size: 13px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 16px;
-      }
-      .step-box h4 {
-        font-size: 15px;
-        font-weight: 700;
-        margin-bottom: 8px;
-      }
-      .step-box p {
-        font-size: 13px;
-        color: var(--text-muted);
-        line-height: 1.5;
-      }
 
-      /* FAQ Accordion */
-      .faq-list {
+      .screen-card {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
         display: flex;
         flex-direction: column;
         gap: 14px;
       }
-      .faq-card {
-        background: rgba(18, 18, 22, 0.6);
-        border: 1px solid var(--border-subtle);
-        border-radius: 20px;
-        padding: 22px 26px;
-      }
-      .faq-card h4 {
-        font-size: 16px;
-        font-weight: 600;
-        margin-bottom: 8px;
-        color: var(--text-white);
-      }
-      .faq-card p {
-        font-size: 14px;
-        color: var(--text-muted);
-        line-height: 1.6;
+
+      .screen-card img {
+        width: 100%;
+        aspect-ratio: 9 / 19;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 1px solid var(--hairline);
       }
 
-      /* Credit Bar */
-      .credit-bar {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        max-width: 1248px;
-        margin: 40px auto 0;
-        padding: 20px 24px;
+      .screen-card h3 {
+        margin: 0 0 4px;
+        font-size: 0.98rem;
+        font-weight: 700;
+      }
+
+      .screen-card p {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .step-num {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .table-card {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 24px;
+        padding: 8px 24px;
+        box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
+        overflow-x: auto;
+      }
+
+      table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+      th, td { text-align: left; padding: 16px 12px; border-bottom: 1px solid var(--hairline); }
+      tr:last-child td { border-bottom: none; }
+      th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+      td strong { color: var(--ink); }
+      .badge-good { color: #047857; font-weight: 600; }
+
+      .faq-list { display: grid; gap: 12px; }
+
+      details.faq-item {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 18px;
+        padding: 18px 22px;
+        box-shadow: 0 8px 24px rgba(17, 24, 39, 0.03);
+      }
+
+      details.faq-item summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: var(--ink);
+      }
+
+      details.faq-item summary::-webkit-details-marker { display: none; }
+      details.faq-item p { margin: 12px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+      .footer-bar {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid var(--hairline);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        font-size: 14px;
-        color: var(--text-muted);
-        border-top: 1px solid var(--border-subtle);
-      }
-      .credit-bar a { color: var(--text-white); transition: color 0.2s; }
-      .credit-bar a:hover { color: var(--accent-orange); }
-
-      /* Giant getplexo Footer Watermark */
-      footer {
-        position: relative;
-        z-index: 0;
-        overflow: hidden;
-      }
-      .giant {
-        width: calc(100% - 48px);
-        max-width: 1200px;
-        margin: 20px auto -0.12em;
-        font-family: 'Archivo', sans-serif;
-        font-stretch: 125%;
-        font-weight: 900;
-        font-size: clamp(64px, 21vw, 290px);
-        line-height: 0.9;
-        letter-spacing: -0.04em;
-        text-align: center;
-        user-select: none;
-        background: linear-gradient(
-          180deg,
-          #f36712 0%,
-          rgba(243, 103, 18, 0.35) 45%,
-          rgba(243, 103, 18, 0) 90%
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        gap: 16px;
+        font-size: 0.86rem;
+        color: var(--muted);
       }
 
-      @media (max-width: 768px) {
-        .mockup-grid { grid-template-columns: 1fr; }
-        .navlinks { display: none; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+      .footer-links a { color: var(--ink); text-decoration: none; font-weight: 600; }
+      .footer-links a:hover { text-decoration: underline; }
+
+      @media (max-width: 960px) {
+        .pill-nav { display: none; }
+        .float-note, .seal-badge, .connector-svg { display: none; }
+        .bento-grid, .showcase-grid, .steps-grid { grid-template-columns: 1fr; }
+        .orbit-scene { min-height: 290px; }
+        .oc-1 { left: 6px; top: 8px; }
+        .oc-2 { left: 6px; bottom: 8px; }
+        .oc-3 { right: 6px; top: 8px; }
+        .oc-4 { right: 6px; bottom: 8px; }
       }
     </style>
   </head>
   <body>
-    <div class="guide-container">
-      <!-- Vertical guide lines -->
-      <div class="vertical-guides" aria-hidden="true">
-        <div class="vertical-guides-inner"></div>
-      </div>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top">
+          <img src="screenshots/app_icon.png" alt="Plexo Android Logo" />
+          <span>Plexo<sup>ANDROID</sup></span>
+        </a>
 
-      <!-- Top Spotlight Glow -->
-      <div class="top-glow" aria-hidden="true">
-        <div class="tg-core"></div>
-        <div class="tg-wide"></div>
-      </div>
-
-      <!-- Announcement Banner -->
-      <a class="announce" href="https://github.com/VitalityUser/plexo-android/releases/tag/v1.0.0">
-        <span class="pill-new">NEW</span>
-        <span>Plexo Android v1.0.0 is officially released with Quad-Link bonding (Wi-Fi, 5G Cellular, USB Ethernet & Bluetooth)</span>
-        <span class="announce-cta">Download APK <span>&rarr;</span></span>
-      </a>
-
-      <!-- Floating Navigation Bar -->
-      <header>
-        <nav aria-label="Main Navigation">
-          <div class="brand">
-            <img src="https://raw.githubusercontent.com/VitalityUser/plexo-android/main/screenshots/app_icon.png" alt="Plexo Icon" />
-            <span>PLEXO</span>
-            <span class="tag">ANDROID</span>
-          </div>
-
-          <div class="navlinks">
-            <a href="#features">Features</a>
-            <a href="#showcase">Screenshots</a>
-            <a href="#how-it-works">Setup</a>
-            <a href="#faq">FAQ</a>
-          </div>
-
-          <a href="https://github.com/VitalityUser/plexo-android/releases/download/v1.0.0/Plexo-Android-v1.0.0.apk" class="nav-btn">
-            <span>⚡ Get APK</span>
-          </a>
+        <nav class="pill-nav" aria-label="Primary Navigation">
+          <a href="#features" class="active">Features</a>
+          <a href="#showcase">Screenshots</a>
+          <a href="#comparison">Comparison</a>
+          <a href="#how-it-works">Setup</a>
+          <a href="#faq">FAQ</a>
         </nav>
+
+        <a class="btn-dark" href="https://github.com/VitalityUser/plexo-android/releases/download/v1.0.0/Plexo-Android-v1.0.0.apk">
+          <span>Download APK</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </header>
 
-      <!-- Main Content -->
-      <main>
-        <!-- Hero Section -->
-        <section class="hero">
-          <div class="badge-release">
-            <span class="dot"></span>
-            <span>Open Source • Android 8.0 to Android 15+</span>
+      <main id="top">
+        <!-- Editorial Hero Stage -->
+        <section class="hero-stage" aria-label="Plexo Android Overview">
+          <div class="seal-badge" aria-hidden="true">
+            <svg class="seal-svg" viewBox="0 0 100 100">
+              <defs>
+                <path id="sealCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+              </defs>
+              <text fill="#141413" font-size="8.0" font-weight="700" letter-spacing="2.0">
+                <textPath href="#sealCircle">NO ROOT · ANDROID 8 TO 15 · MIT · </textPath>
+              </text>
+            </svg>
+            <span class="seal-star">✦</span>
           </div>
 
-          <h1>
-            <span>Combine your networks.</span><br />
-            <span class="h1-highlight">Download faster.</span>
-          </h1>
-
-          <p class="hero-desc">
-            Plexo Android combines your Wi-Fi, 5G/4G Cellular data, USB-C Gigabit Ethernet, and Bluetooth Tethering simultaneously into a single high-speed pipeline. Stop letting secondary connections sit idle.
-          </p>
-
-          <div class="hero-actions">
-            <a href="https://github.com/VitalityUser/plexo-android/releases/download/v1.0.0/Plexo-Android-v1.0.0.apk" class="btn-3d">
-              <span>⚡ Download for Android (APK)</span>
-            </a>
-            <a href="https://github.com/VitalityUser/plexo-android" class="btn-github" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-              <span>GitHub (v1.0.0)</span>
-            </a>
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              Combine your networks
+              <em>for faster downloads.</em>
+            </h1>
+            <p class="hero-sub">
+              Plexo bonds Wi-Fi, 5G/4G cellular, USB-C Ethernet, and Bluetooth tethering simultaneously with per-socket chunk binding — free, open-source, and rootless on Android.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn-dark" href="https://github.com/VitalityUser/plexo-android/releases/download/v1.0.0/Plexo-Android-v1.0.0.apk">
+                <span>Download Signed APK</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn-light" href="https://github.com/VitalityUser/plexo-android">
+                <span>View on GitHub</span>
+              </a>
+            </div>
           </div>
-        </section>
 
-        <!-- Showcase Section -->
-        <section class="showcase-container" id="showcase">
-          <div class="showcase-frame">
-            <div class="mockup-grid">
-              <div class="mockup-item">
-                <img src="https://raw.githubusercontent.com/VitalityUser/plexo-android/main/screenshots/active_download.jpg" alt="Active Bonded Download" />
-                <span>⚡ Real-Time Bonded Speedometer</span>
+          <div class="orbit-scene">
+            <svg class="connector-svg" viewBox="0 0 1100 360" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 140 50 Q 190 250 380 225" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="1.2" />
+              <path d="M 960 110 Q 910 275 720 225" fill="none" stroke="rgba(20,20,19,0.14)" stroke-width="1.2" />
+            </svg>
+
+            <aside class="float-note float-note-left">
+              <div class="note-icon">⚡</div>
+              <h2>Bond every link simultaneously.</h2>
+              <p>Keep Wi-Fi and 5G cellular alive at the exact same time for 2x throughput.</p>
+            </aside>
+
+            <aside class="float-note float-note-right">
+              <div class="avatar-strip" aria-hidden="true">
+                <span class="mini-chip">5G</span>
+                <span class="mini-chip c2">WF</span>
+                <span class="mini-chip c3">ETH</span>
+                <span class="mini-chip plus">BT</span>
               </div>
-              <div class="mockup-item">
-                <img src="https://raw.githubusercontent.com/VitalityUser/plexo-android/main/screenshots/builtin_browser.jpg" alt="Built-in Browser Sniffer" />
-                <span>🌐 In-App Browser & Sniffer</span>
+              <h2>Catch files from Chrome.</h2>
+              <p>Share any link or browse in-app to sniff .apk, .zip, .iso, and .mp4 streams.</p>
+            </aside>
+
+            <div class="orbit-cluster">
+              <div class="core-halo">
+                <img src="screenshots/app_icon.png" alt="Plexo Android Icon" />
               </div>
-              <div class="mockup-item">
-                <img src="https://raw.githubusercontent.com/VitalityUser/plexo-android/main/screenshots/setup_guide.jpg" alt="Setup & Bonding Guide" />
-                <span>🛠️ 4-Step Network Bonding Guide</span>
+
+              <div class="orbit-card oc-1">
+                <div class="tag-row">
+                  <span class="dot-badge" style="background:#f36712;">⚡</span>
+                  <strong>Quad-Link Bond</strong>
+                </div>
+                <span>Wi-Fi + 5G + USB + BT</span>
               </div>
+
+              <div class="orbit-card oc-2">
+                <div class="tag-row">
+                  <span class="dot-badge" style="background:#10b981;">✓</span>
+                  <strong>Per-Socket Bind</strong>
+                </div>
+                <span>ConnectivityManager API</span>
+              </div>
+
+              <div class="orbit-card oc-3">
+                <div class="tag-row">
+                  <span class="dot-badge" style="background:#2563eb;">🌐</span>
+                  <strong>Sniffer Browser</strong>
+                </div>
+                <span>Direct download capture</span>
+              </div>
+
+              <div class="orbit-card oc-4">
+                <div class="tag-row">
+                  <span class="dot-badge" style="background:#f36712;">🛡️</span>
+                  <strong>WakeLock Service</strong>
+                </div>
+                <span>Full speed, screen off</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="trust-stack">
+              <span>Android 8.0 – 15+ · Signed v1.0.0 APK · Zero ads or telemetry.</span>
+              <div class="avatar-strip" aria-hidden="true" style="margin-bottom:0;">
+                <span class="mini-chip">WF</span>
+                <span class="mini-chip c2">5G</span>
+                <span class="mini-chip c3">ETH</span>
+                <span class="mini-chip plus">MIT</span>
+              </div>
+            </div>
+            <div class="chaos-note">
+              <span class="star" aria-hidden="true">✦</span>
+              <span>One pipe slow.<br />Four pipes fast.</span>
             </div>
           </div>
         </section>
 
-        <!-- Features Section -->
-        <section class="section-wrap" id="features">
-          <div class="section-header">
-            <div class="section-subtitle">Core Architecture</div>
-            <h2 class="section-title">Built for Real-World Speed</h2>
+        <!-- Real App Screenshots -->
+        <section id="showcase" class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">App Preview</div>
+              <h2>Frosted Sage UI.<br />Built for real throughput.</h2>
+            </div>
+            <p>Live waveform telemetry, automatic link discovery, and a dedicated built-in browser sniffer crafted natively in Kotlin &amp; Jetpack Compose.</p>
           </div>
 
-          <div class="features-grid">
-            <div class="feat-card">
-              <div class="feat-icon">⚡</div>
+          <div class="showcase-grid">
+            <article class="screen-card">
+              <img src="screenshots/active_download.jpg" alt="Plexo Active Bonded Download Screen" loading="lazy" />
+              <div>
+                <h3>Active Bonded Download</h3>
+                <p>Real-time per-interface throughput meters combining Wi-Fi and 5G cellular chunks simultaneously.</p>
+              </div>
+            </article>
+            <article class="screen-card">
+              <img src="screenshots/builtin_browser.jpg" alt="Plexo Built-in Browser Sniffer" loading="lazy" />
+              <div>
+                <h3>Built-in Browser Sniffer</h3>
+                <p>Detects direct .apk, .zip, .7z, .iso, and .mp4 URLs automatically and launches multi-link transfers in one tap.</p>
+              </div>
+            </article>
+            <article class="screen-card">
+              <img src="screenshots/setup_guide.jpg" alt="Plexo Setup & Bonding Guide" loading="lazy" />
+              <div>
+                <h3>Interactive Setup Guide</h3>
+                <p>Guided checklist to keep Mobile Data always active and battery optimization set to Unrestricted.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Features Bento Grid -->
+        <section id="features" class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">Core Architecture</div>
+              <h2>Built for<br />real-world speed.</h2>
+            </div>
+            <p>Unlike ordinary single-interface downloaders, Plexo explicitly binds sockets to every physical radio and adapter on your Android phone.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card">
               <h3>Quad-Link Multi-Interface Bonding</h3>
-              <p>Uses per-socket network binding via Android's ConnectivityManager to keep Wi-Fi, 5G cellular, USB-C Ethernet, and Bluetooth tethering alive simultaneously, dynamically distributing chunks across all active pipes.</p>
-            </div>
-
-            <div class="feat-card">
-              <div class="feat-icon">🎯</div>
+              <p>Uses per-socket network binding via Android's ConnectivityManager to keep Wi-Fi, 5G cellular, USB-C Ethernet, and Bluetooth tethering alive simultaneously.</p>
+            </article>
+            <article class="bento-card">
               <h3>Chrome Auto-Interception</h3>
-              <p>Tap "Share > Plexo" in Chrome or click direct download links (.apk, .zip, .iso, .mp4, .bin) to automatically catch and begin bonded acceleration.</p>
-            </div>
-
-            <div class="feat-card">
-              <div class="feat-icon">🌐</div>
+              <p>Tap "Share &gt; Plexo" in Chrome or click direct download links (.apk, .zip, .iso, .mp4, .bin) to automatically catch and begin bonded acceleration.</p>
+            </article>
+            <article class="bento-card">
               <h3>Dedicated Plexo Browser</h3>
-              <p>A built-in WebView browser featuring an automatic download sniffer and bookmark shortcuts so you can find and aggregate files in one tap.</p>
-            </div>
-
-            <div class="feat-card">
-              <div class="feat-icon">🌿</div>
+              <p>Built-in WebView browser featuring an automatic download sniffer and bookmark shortcuts so you can find and aggregate files effortlessly.</p>
+            </article>
+            <article class="bento-card">
               <h3>Vitality Frosted Sage UI</h3>
-              <p>Art-directed 3-screen glassmorphic design by @vitality_user featuring real-time waveforms, 7-day throughput telemetry, and a floating dark navigation pill.</p>
-            </div>
-
-            <div class="feat-card">
-              <div class="feat-icon">🛡️</div>
+              <p>Art-directed 3-screen glassmorphic design featuring real-time waveforms, 7-day throughput telemetry, and a clean floating navigation pill.</p>
+            </article>
+            <article class="bento-card">
               <h3>Background WakeLock Resiliency</h3>
               <p>Operates as an Android ForegroundService with partial WakeLock protection so your multi-link bonded streams never stall when the screen locks.</p>
-            </div>
-
-            <div class="feat-card">
-              <div class="feat-icon">🔓</div>
-              <h3>100% Free & Open Source</h3>
-              <p>No advertisements, no subscriptions, no tracking, and no root required. Free forever under the MIT license.</p>
-            </div>
+            </article>
+            <article class="bento-card">
+              <h3>100% Free &amp; Open Source</h3>
+              <p>No advertisements, no subscriptions, no tracking, and no root required. Full Kotlin source publicly auditable under the MIT license.</p>
+            </article>
           </div>
         </section>
 
         <!-- Comparison Table -->
-        <section class="section-wrap" id="comparison">
-          <div class="section-header">
-            <div class="section-subtitle">Speed Comparison</div>
-            <h2 class="section-title">Why Plexo Beats Single-Network Apps</h2>
+        <section id="comparison" class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">Speed Comparison</div>
+              <h2>One pipe vs<br />every pipe at once.</h2>
+            </div>
+            <p>How Plexo compares against traditional single-network Android download managers like ADM or 1DM.</p>
           </div>
 
           <div class="table-card">
@@ -761,111 +881,109 @@
               <tbody>
                 <tr>
                   <td><strong>Network Aggregation</strong></td>
-                  <td>❌ Single network only (Wi-Fi OR Mobile)</td>
-                  <td><span class="badge-check">✅ Simultaneous Wi-Fi + 5G + Ethernet + Bluetooth</span></td>
+                  <td>Single network only (Wi-Fi OR Mobile)</td>
+                  <td class="badge-good">Simultaneous Wi-Fi + 5G + Ethernet + Bluetooth</td>
                 </tr>
                 <tr>
                   <td><strong>Socket Interface Binding</strong></td>
-                  <td>❌ Default OS routing</td>
-                  <td><span class="badge-check">✅ Per-chunk socket binding</span></td>
+                  <td>Default OS routing</td>
+                  <td class="badge-good">Per-chunk explicit socket binding</td>
                 </tr>
                 <tr>
                   <td><strong>Download Bandwidth</strong></td>
-                  <td>⚠️ Capped by 1 connection</td>
-                  <td><span class="badge-check">⚡ Up to 2x Aggregated Throughput</span></td>
+                  <td>Capped by 1 connection</td>
+                  <td class="badge-good">Up to 2x Aggregated Throughput</td>
                 </tr>
                 <tr>
                   <td><strong>Browser Sniffer</strong></td>
-                  <td>⚠️ Ad-heavy</td>
-                  <td><span class="badge-check">✅ Clean In-App Browser</span></td>
+                  <td>Ad-heavy</td>
+                  <td class="badge-good">Clean In-App Browser</td>
                 </tr>
                 <tr>
-                  <td><strong>Privacy & Ads</strong></td>
-                  <td>❌ Ads, Analytics, Trackers</td>
-                  <td><span class="badge-check">🛡️ 100% Free & Ad-Free</span></td>
+                  <td><strong>Privacy &amp; Ads</strong></td>
+                  <td>Ads, Analytics, Trackers</td>
+                  <td class="badge-good">100% Free, Ad-Free &amp; MIT Open Source</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- Setup Guide -->
-        <section class="section-wrap" id="how-it-works">
-          <div class="section-header">
-            <div class="section-subtitle">Getting Started</div>
-            <h2 class="section-title">4-Step Bonding Setup</h2>
+        <!-- 4-Step Setup -->
+        <section id="how-it-works" class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">Quick Start</div>
+              <h2>Bonded in four steps.</h2>
+            </div>
+            <p>Zero root access needed. Works on Android 8.0 (Oreo) through Android 15+ in under a minute.</p>
           </div>
 
           <div class="steps-grid">
-            <div class="step-box">
-              <div class="step-num">01</div>
-              <h4>Enable Always Active Data</h4>
-              <p>Go to Android <strong>Settings > Developer Options</strong> and enable <strong>"Mobile data always active"</strong>.</p>
-            </div>
-
-            <div class="step-box">
-              <div class="step-num">02</div>
-              <h4>Turn ON Both Connections</h4>
-              <p>Enable both Wi-Fi and Mobile Data. Plexo will illuminate the <strong>⚡ BONDED</strong> status badge.</p>
-            </div>
-
-            <div class="step-box">
-              <div class="step-num">03</div>
-              <h4>Catch From Chrome</h4>
-              <p>In Chrome or any app, tap <strong>Share > Plexo</strong>, copy a link, or browse in the built-in browser.</p>
-            </div>
-
-            <div class="step-box">
-              <div class="step-num">04</div>
-              <h4>Unrestricted Battery</h4>
-              <p>Set Plexo's Battery usage to <strong>Unrestricted</strong> so downloads run at full speed in the background.</p>
-            </div>
+            <article class="bento-card">
+              <div class="step-num">1</div>
+              <h3>Enable Always Active Data</h3>
+              <p>Open Android <strong>Settings &gt; Developer Options</strong> and enable <strong>"Mobile data always active"</strong>.</p>
+            </article>
+            <article class="bento-card">
+              <div class="step-num">2</div>
+              <h3>Turn ON Both Links</h3>
+              <p>Enable both Wi-Fi and Mobile Data. Plexo will illuminate the <strong>BONDED</strong> status badge.</p>
+            </article>
+            <article class="bento-card">
+              <div class="step-num">3</div>
+              <h3>Catch From Chrome</h3>
+              <p>Tap <strong>Share &gt; Plexo</strong> in Chrome, paste any direct link, or use the built-in browser sniffer.</p>
+            </article>
+            <article class="bento-card">
+              <div class="step-num">4</div>
+              <h3>Unrestricted Battery</h3>
+              <p>Set Plexo's battery setting to <strong>Unrestricted</strong> so multi-link chunks finish at peak speed.</p>
+            </article>
           </div>
         </section>
 
-        <!-- FAQ Section -->
-        <section class="section-wrap" id="faq">
-          <div class="section-header">
-            <div class="section-subtitle">Got Questions?</div>
-            <h2 class="section-title">Frequently Asked Questions</h2>
+        <!-- FAQ Accordion -->
+        <section id="faq" class="section-block">
+          <div class="section-head">
+            <div>
+              <div class="section-eyebrow">FAQ</div>
+              <h2>Questions, answered.</h2>
+            </div>
+            <p>Everything you need to know about channel bonding, supported interfaces, and rootless operation on Android.</p>
           </div>
 
           <div class="faq-list">
-            <div class="faq-card">
-              <h4>Can I connect multiple Wi-Fi networks at once?</h4>
+            <details class="faq-item" open>
+              <summary>Can I connect multiple Wi-Fi networks at once?</summary>
               <p>Phones physically contain only one Wi-Fi radio antenna, so connecting to two different Wi-Fi routers directly is impossible without dual-radio hardware. However, Plexo solves this by letting you bond Wi-Fi with USB-C Ethernet (via a USB-C adapter) and Bluetooth Tethering (from a second phone or hotspot), alongside 5G cellular for true multi-link aggregation.</p>
-            </div>
-
-            <div class="faq-card">
-              <h4>How does Plexo combine multiple connections at the same time?</h4>
+            </details>
+            <details class="faq-item">
+              <summary>How does Plexo combine multiple connections at the same time?</summary>
               <p>Android devices have separate physical network adapters for Wi-Fi, Cellular, Ethernet, and Bluetooth. Plexo requests Android's system to keep all adapters alive and binds parallel download chunks across each socket simultaneously.</p>
-            </div>
-
-            <div class="faq-card">
-              <h4>Does Plexo Android require root?</h4>
+            </details>
+            <details class="faq-item">
+              <summary>Does Plexo Android require root?</summary>
               <p>No root is required. Plexo works on any standard Android smartphone or tablet running Android 8.0 (Oreo) through Android 15+.</p>
-            </div>
-
-            <div class="faq-card">
-              <h4>Is Plexo safe and open source?</h4>
+            </details>
+            <details class="faq-item">
+              <summary>Is Plexo safe and open source?</summary>
               <p>Yes. Plexo Android is completely open-source under the MIT license with all code publicly auditable on GitHub. It contains zero analytics, zero telemetry, and zero ads.</p>
-            </div>
+            </details>
           </div>
         </section>
       </main>
 
-      <!-- Credit Bar -->
-      <div class="credit-bar">
-        <span>Made with ❤️ by <a href="https://github.com/VitalityUser" target="_blank" rel="noopener">VitalityUser (@vitalityuser)</a></span>
-        <a href="#top" style="display: inline-flex; align-items: center; gap: 6px;">
-          <span>Back to Top &uarr;</span>
-        </a>
-      </div>
-
-      <!-- Giant Footer Watermark (getplexo style) -->
-      <footer>
-        <div class="giant" aria-hidden="true">
-          PLEXO
+      <footer class="footer-bar">
+        <div>
+          <strong>Plexo Android</strong> · Dev : <a href="https://github.com/VitalityUser" style="color:inherit;">VitalityUser</a>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/VitalityUser/plexo-android/releases/download/v1.0.0/Plexo-Android-v1.0.0.apk">Download v1.0.0 APK</a>
+          <a href="https://github.com/VitalityUser/plexo-android">GitHub Repository</a>
+          <a href="https://github.com/VitalityUser/Wifi-Haptic-Gyro-Gamepad">Wifi-Haptic-Gyro-Gamepad</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://github.com/VitalityUser">github.com/VitalityUser</a>
         </div>
       </footer>
     </div>

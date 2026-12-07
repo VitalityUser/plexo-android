@@ -88,7 +88,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 24px 0 18px;
+        padding: 18px 0 10px;
       }
       .brand {
         display: inline-flex;
@@ -157,15 +157,14 @@
 
       .hero {
         position: relative;
-        padding-top: 26px;
-        min-height: 760px;
+        padding-top: 14px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
       }
       .seal-badge {
         position: absolute;
-        top: 94px;
+        top: 72px;
         right: 18px;
         width: 84px;
         height: 84px;
@@ -182,19 +181,19 @@
       h1.hero-title {
         font-family: var(--serif);
         font-weight: 400;
-        font-size: clamp(3.3rem, 6.4vw, 5.25rem);
+        font-size: clamp(3.15rem, 6vw, 4.95rem);
         line-height: 0.94;
         letter-spacing: -0.028em;
-        margin: 0 0 18px;
+        margin: 0 0 14px;
       }
       h1.hero-title em { font-style: italic; display: block; }
-      .hero-sub { color: var(--muted); font-size: 0.96rem; max-width: 470px; margin: 0 auto 24px; }
+      .hero-sub { color: var(--muted); font-size: 0.95rem; max-width: 530px; margin: 0 auto 18px; }
       .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
       .orbit-stage {
         position: relative;
-        height: 455px;
-        margin-top: 8px;
+        height: 410px;
+        margin-top: 4px;
         display: flex;
         align-items: flex-end;
         justify-content: center;
@@ -219,23 +218,23 @@
       }
       .mini-stack { display: flex; align-items: center; margin-bottom: 12px; }
       .mini-chip {
-        width: 28px; height: 28px; border-radius: 999px; border: 2px solid #ffffff;
-        display: grid; place-items: center; font-size: 0.62rem; font-weight: 700;
+        width: 30px; height: 30px; border-radius: 999px; border: 2px solid #ffffff;
+        display: grid; place-items: center; font-size: 0.54rem; letter-spacing: -0.02em; font-weight: 700;
         color: #ffffff; margin-left: -7px; background: #141413;
       }
       .mini-chip:first-child { margin-left: 0; }
       .mini-chip.c2 { background: #f36712; }
       .mini-chip.c3 { background: #10b981; }
-      .mini-chip.plus { background: #efeee9; color: var(--ink); }
+      .mini-chip.plus { background: #efeee9; color: var(--ink); font-size: 0.68rem; }
       .float-note h2 { font-size: 0.9rem; font-weight: 700; line-height: 1.24; margin: 0 0 6px; }
       .float-note p { margin: 0; font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
 
       .centerpiece-wrap {
         position: relative;
         z-index: 2;
-        width: 410px;
+        width: 390px;
         max-width: 82vw;
-        height: 440px;
+        height: 398px;
         display: flex;
         align-items: flex-end;
         justify-content: center;
@@ -247,9 +246,9 @@
         object-fit: cover;
         object-position: center top;
         mix-blend-mode: multiply;
-        -webkit-mask-image: radial-gradient(ellipse 70% 78% at 50% 44%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 94%);
-        mask-image: radial-gradient(ellipse 70% 78% at 50% 44%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 94%);
-        filter: contrast(1.06);
+        -webkit-mask-image: radial-gradient(ellipse 60% 68% at 50% 45%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 84%);
+        mask-image: radial-gradient(ellipse 60% 68% at 50% 45%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 84%);
+        filter: grayscale(100%) contrast(1.2) brightness(1.07);
       }
 
       .orbit-ring { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -265,13 +264,13 @@
         transition: transform 0.3s ease;
       }
       .glass-card:hover { transform: translateY(-5px) scale(1.03); }
-      .gc-thumb-left { left: 19%; bottom: 84px; width: 158px; height: 122px; padding: 6px; transform: rotateY(28deg) rotateZ(-4deg); overflow: hidden; }
+      .gc-thumb-left { left: 16%; bottom: 66px; width: 152px; height: 112px; padding: 6px; transform: rotateY(28deg) rotateZ(-4deg); overflow: hidden; }
       .gc-thumb-left img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; filter: grayscale(100%) contrast(1.18); }
-      .gc-pill-top-left { left: 25%; top: 120px; width: 186px; padding: 15px 17px; transform: rotateY(14deg) rotateZ(-4deg); }
-      .gc-pill-front-left { left: 31%; bottom: 92px; width: 214px; padding: 16px 18px; transform: rotateY(8deg) rotateZ(-2deg); }
-      .gc-pill-right { right: 22%; top: 150px; width: 190px; padding: 16px 18px; transform: rotateY(-14deg) rotateZ(4deg); }
+      .gc-pill-top-left { left: 22%; top: 84px; width: 184px; padding: 14px 16px; transform: rotateY(14deg) rotateZ(-4deg); }
+      .gc-pill-front-left { left: 27%; bottom: 46px; width: 206px; padding: 15px 17px; transform: rotateY(8deg) rotateZ(-2deg); }
+      .gc-pill-right { right: 20%; top: 106px; width: 186px; padding: 15px 17px; transform: rotateY(-14deg) rotateZ(4deg); }
       .gc-dark-right {
-        right: 17%; bottom: 66px; width: 162px; height: 120px; padding: 14px;
+        right: 15%; bottom: 42px; width: 158px; height: 112px; padding: 14px;
         background: linear-gradient(145deg, rgba(22, 22, 24, 0.94), rgba(40, 40, 44, 0.88));
         border-color: rgba(255, 255, 255, 0.16); color: #ffffff;
         display: flex; flex-direction: column; justify-content: space-between; transform: rotateY(-26deg) rotateZ(4deg);
@@ -281,7 +280,7 @@
       .glass-card span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
       .gc-dark-right span { color: #a1a1aa; }
 
-      .hero-corners { position: relative; z-index: 4; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 24px; margin-top: -54px; }
+      .hero-corners { position: relative; z-index: 4; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 18px; margin-top: -38px; }
       .corner-left, .corner-right { font-size: 0.78rem; color: var(--muted); }
       .corner-left p { margin: 0 0 8px; line-height: 1.35; }
       .corner-right { text-align: right; }
